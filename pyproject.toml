@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-organizer"
+version = "0.1.0"
+description = "CLI para organizar archivos por tipo, con detección de duplicados, reportes y watch mode."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ciro" }]
+keywords = ["cli", "files", "organizer", "duplicates", "watchdog"]
+dependencies = [
+  "typer>=0.9",
+  "rich>=13.0",
+  "watchdog>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+file-organizer = "file_organizer.cli:run"
+
+[tool.setuptools.packages.find]
+include = ["file_organizer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
